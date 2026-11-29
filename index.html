@@ -3,16 +3,596 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gerald-guo.github.io — test page</title>
+<title>Dr. Zhenhua Guo</title>
+<meta name="description" content="Personal website of Zhenhua (Gerald) Guo — distributed systems, MapReduce, science gateways.">
 <style>
-  body { font-family: Georgia, serif; max-width: 640px; margin: 4em auto; padding: 0 1em; color: #1a1a1a; line-height: 1.6; }
-  h1 { color: #1a4480; }
-  .ok { color: #137333; font-weight: bold; }
+/* Beautified version of the original zhenhuaguo.info layout:
+   same single-column flow and header, polished typography and spacing. */
+:root {
+  --ink: #1f2430;
+  --muted: #5b6472;
+  --accent: #1a4480;
+  --link: #2050a0;
+  --rule: #d9dee6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  border-top: 4px solid var(--accent);
+  background: #fff;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+header, .content {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+header { padding-top: 2.2rem; }
+header h1 {
+  font-size: 2.3rem;
+  line-height: 1.15;
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.01em;
+}
+header p { margin: 0.15rem 0; color: var(--muted); }
+header p a { color: var(--link); }
+.contents {
+  margin-top: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.contents a { color: var(--accent); text-decoration: none; }
+.contents a:hover { text-decoration: underline; }
+h2 {
+  font-size: 1.45rem;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.25rem;
+  margin: 0 0 0.8rem;
+}
+h3 { font-size: 1.12rem; margin: 1.2rem 0 0.4rem; }
+.content section { margin: 0 0 2.6rem; }
+.content section[id] { scroll-margin-top: 16px; }
+.content section:first-child { margin-top: 1.6rem; }
+p { margin: 0.6rem 0; }
+ul, ol { padding-left: 1.6rem; margin: 0.5rem 0; }
+li { margin: 0.3rem 0; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+img { max-width: 100%; }
+table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; font-size: 0.95rem; }
+th, td { padding: 0.4rem 0.8rem 0.4rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th { color: var(--accent); border-bottom: 2px solid var(--rule); }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  header { padding-top: 1.4rem; }
+  header h1 { font-size: 1.8rem; }
+}
+
+.sep { border: none; border-top: 1px solid var(--rule); margin: 1.6rem 0 0; }
+.sep-label { color: var(--accent); margin-top: 0.6rem; }
+
 </style>
 </head>
 <body>
-<h1>It works</h1>
-<p class="ok">✓ gerald-guo.github.io is live.</p>
-<p>This is a test page for Zhenhua (Gerald) Guo's GitHub Pages site.</p>
+<header>
+  <h1>Zhenhua(Gerald) Guo</h1>
+  <p>Ph.D. in Computer Science<br>
+  Member of Technical Staff, Fireworks AI<br>
+  ex-Meta Research Scientist &amp; Infrastructure Engineer<br>
+  <a href="https://scholar.google.com/citations?user=_Eckh9MAAAAJ&amp;hl=en">Google Scholar</a>,
+  <a href="https://www.linkedin.com/in/zhenhua-gerald-guo-07870714">LinkedIn</a></p>
+</header>
+
+<main class="content">
+<div>
+    <h2>Academic Qualifications</h2>
+    <div class="itemablock">
+      <ul>
+        <li>Ph.D. in Computer Science at Indiana University, US (major GPA 4/4) Aug 2006 to Aug 2012.  </li>
+        <li>M.S. in Computer Science at Indiana University, US </li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <h2>Experience</h2>
+    <p>
+    Member of Technical Staff at Fireworks AI. Previously a Research Scientist and Infrastructure Engineer at Meta; worked on the bottom layer of the distributed system stack. 
+    <ul>
+      <li><b>Inference&rarr;Training capacity fungibility</b>: Spearheaded a cross-organizational initiative
+      spanning multiple infrastructure systems to break down deep capacity isolation boundaries
+      between inference and training fleets and increase capacity fungibility and efficiency. It slashed the
+      delay of accessibility to unused capacity from hours to minutes, dynamically unlocking idle
+      GPU capacity at scale for AI researchers to execute a wide variety of model workloads. Built advanced placement
+      and stability primitives to intelligently match what locality/hardware types workloads preferred, and
+      guarantee capacity stability for preemption-sensitive workloads.
+      </li>
+      <li><b>GPU inference serving</b>: Directed an infrastructure team developing and scaling model
+      deployment scheduling across Meta's global GPU footprint. Architected native scheduling support for
+      hardware heterogeneity (perf/cost) and complex model topologies (including disaggregated, gang, and
+      single-node inference), explicitly optimizing for cross-region capacity imbalances, quota compliance,
+      and per-model latency tolerances, while accounting for model-to-hardware compatibility and placement
+      preferences. Also consolidated fragmented capacity pools into large-scale pools, eliminating
+      capacity silos and reducing resource stranding. The solution rolled out across Meta's global GPU fleet, powering model deployments for major Meta
+      products, and drove model-serving utilization to historical highs, accelerating time-to-market for major
+      model launches.
+      </li>
+      <li><b>Global Abstraction (GA)</b>: Co-founded the Global Abstraction initiative following the
+      success of GSP to abstract away regions across the core service
+      management domains. Identified and executed on request routing as the next critical domain to evolve
+      beyond placement, spearheading the co-design of Global Routing &mdash; a first-class
+      cross-region routing solution. Delivered a holistic control plane that jointly optimized service
+      placement and client routing, providing deterministic and coherent end-to-end behaviors services could
+      rely on, and architected a placement-aware, push-safety controller that safely orchestrated concurrent
+      binary releases across regions. GA also accelerated the turn-up velocity of new global datacenter
+      regions by decoupling services from region-specific details.
+      </li>
+      <li><b>Global Service Placer (GSP)</b>: Formulated the core vision, built alignment with leadership,
+      and bootstrapped a founding team to drive GSP through 0&rarr;1 prototype and 1&rarr;100 hypergrowth,
+      spearheading a paradigm shift from manual, regional &ldquo;cherry-picking&rdquo; to an automated,
+      intent-based abstraction managing placement at fleet scale. GSP took into account GPU
+      compatibility of ML models, hardware heterogeneity (performance/cost/etc), the variation of capacity
+      availability across data centers, client demand distribution and models' latency tolerance, and produced
+      global optimal deployments. It substantially reduced the global capacity footprint
+      through intelligent, automated optimization of service placement, and drastically reduced
+      operational toil by automatically adjusting placement during impactful infrastructure events including
+      new region turn-ups, decommissioning, and cross-region capacity shuffling. GSP also powered a bunch of
+      large scale CPU-based services, including index serving, relational databases, key-value datastore,
+      stream processing and more. See
+      <a href="https://atscaleconference.com/a-planet-scale-computer-via-gsp/">A Planet-Scale Computer via GSP</a>
+      for detail.
+      </li>
+      <li><b>Shard Manager</b>: Pioneered Shard Manager, establishing it as Meta's de facto generic shard
+      management platform powering thousands of services across millions of machines, and scaled it from a
+      0&rarr;1 prototype into a dedicated organization. Built a holistic sharding-as-a-service
+      solution that provided high availability, load balancing, fault tolerance, automatical scaling, and
+      manageability to a wide spectrum of distributed applications. The system was a core piece of Meta's
+      infrastructure, and managed a large number of services of different types - stateless, Google
+      Spanner-like paxos-based, caching, batch processing, interactive, etc. See our SOSP'21 paper
+      <a href="https://sosp2021.mpi-sws.org/program.html">Shard Manager: A Generic Shard Management Framework for Geo-distributed Applications</a> for detail.
+      </li>
+    </ul>
+    </p>
+
+    <hr class="sep">
+    <h3 class="sep-label">Ph.D. Research</h3>
+    <p>Prior to joining Meta, I pursued my Ph.D. degree at Indiana University. I was a member of <a
+      href="http://www.dsc.soic.indiana.edu/">Digital Science Center</a> and supervised by Prof. <a
+    href="https://en.wikipedia.org/wiki/Geoffrey_C._Fox">Geoffrey Fox</a>.  My
+    research was on distributed systems especially data parallel systems and science gateways/portals.
+    <ol>
+      <li><b>Data locality and task scheduling in MapReduce</b>:
+    I thoroughly investigated how to improve multiple critical aspects of MapReduce such as data locality,
+    load balancing, resource utilization and speculative execution. Given the huge volume of data modern big
+    data systems process, data locality is crucial. I was among the first to deeply analyze how commonly used
+    factors such as replication factor and number of servers affect data locality. I quantified their
+    relationship with mathematical model, and proposed innovative task scheduling algorithm that significantly
+    improves data locality. The resultant publication is 
+    <i>
+    <a href="http://cgl.soic.indiana.edu/publications/InvestigationDataLocalityInMapReduce_CCGrid12_Submitted.pdf">
+        Investigation of data locality in mapreduce</a></i>
+    and 
+    <i><a href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.300.4153&rep=rep1&type=pdf">
+        Investigation of data locality and fairness in MapReduce
+    </a></i>. 
+    Perceiving that the artificially imposed partitioning of resources into map/reduce slots causes
+    significant resource underutilization, I proposed multiple innovative improvements that boost efficiency. 
+    In <i><a href="http://s3.amazonaws.com/academia.edu.documents/30715987/MapReduceTaskReorganization_final.pdf?AWSAccessKeyId=AKIAIWOWYYGZ2Y53UL3A&Expires=1485159854&Signature=ieGRp0CG1z7YgczxWknBkWA%2BEnY%3D&response-content-disposition=inline%3B%20filename%3DAutomatic_Task_Re-organization_in_MapRed.pdf">
+        Automatic task re-organization in MapReduce
+    </a></i>, I presented mechanisms to dynamically split and consolidate tasks to cope with load imbalancing
+    and break through the concurrency limit resulting from fixed task granularity. For single-job system, two
+    algorithms were proposed for circumstances where prior knowledge is known and unknown. For multi-job case,
+    I proposed a modified shortest-job-first strategy, which minimizes job turnaround time theoretically when
+    combined with task splitting.
+    In <i><a href="http://cgl.soic.indiana.edu/publications/Resource_Utilization_MapReduce_V11.pdf">
+        Improving Resource Utilization in MapReduce
+    </a></i>, I proposed resource stealing to enable running tasks to steal resources reserved for idle slots
+    and give them back proportionally whenever new tasks are assigned. Resource stealing makes the otherwise
+    wasted resources get fully utilized without interfering with normal job scheduling. I also proposed
+    Benefit Aware Speculative Execution (BASE) which evaluates the potential benefit of speculative tasks and
+    eliminates unnecessary runs. In
+    <i><a href="https://pdfs.semanticscholar.org/e841/6af240aca62a4a7b9ffa3589a4e93576981f.pdf">
+      Improving MapReduce Performance in Heterogeneous Network Environments and Resource Utilization
+    </a></i>,
+    I investigated the performance of MapReduce in heterogeneous network environments and proposed novel
+    network heterogeneity aware scheduling algorithm.
+    </li><li><b>Expand MapReduce</b>:
+    Observing the limited environments and application types MapReduce supports, I proposed new architectures
+    that greatly expand the scenarios MapReduce can be used. I proposed a new paradigm Hierarchical MapReduce
+    that enables MapReduce to be deployed on top of geographically dispersed compute clusters across research
+    institutes and universities. The work was published as
+    <i>
+    <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_Eckh9MAAAAJ&citation_for_view=_Eckh9MAAAAJ:IjCSPb-OGe4C">
+      A hierarchical framework for cross-domain MapReduce execution
+    </a></i>. Some projects in our lab ran data processing pipeline consisting of multiple applications which
+    needed to be manually scheduled to run on appropriate platforms including Hadoop and Twister (iterative
+    MapReduce).  I designed Hybrid MapReduce that allows users to orchestrate complicated
+    processing
+    workflows across multiple runtime platforms without worrying about implementation detail (e.g.
+    copy/transform data between platforms). The work was published as
+    <i>
+    <a href="http://dsc.soic.indiana.edu/publications/HyMR_submission_HPDC_workshop_final.pdf">
+      HyMR: a Hybrid MapReduce Workflow System
+    </a></i>.
+    </li><li>
+    <b>Science Gateways</b>:
+    Besides backend distributed systems, I also worked intensively on revolutionizing science portal/gateway
+    development. I applied cutting-edge web technologies such as OpenID, OAuth, AJAX, OpenSocial, gadgets and
+    widgets into science gateway development. This significantly improved reusability, flexibility, and
+    agility. I shared my work in open source project 
+      <a href="http://www.collab-ogce.org/ogce/index.php/Main_Page" target="_blank">OGCE (Open Gateway Computing Environments)</a> 
+    which was the
+    largest initiative to innovate the accessibility of large computer clusters and received millions of
+    dollars fund from 
+    <a href="https://www.nsf.gov/">National Science Foundation</a>. OGCE has been used by researchers from
+    <a href="http://www.collab-ogce.org/ogce/index.php/Projects_Using_OGCE">various fields</a> including
+    Geographic Information Systems, atmospheric discovery, earthquake modeling and simulation, macromolecule
+    data processing, SocialCloud (sustainable resource sharing), bioinformatics data analysis, and TeraGrid
+    OAuth (cross-platform authorization).  A series of papers were published:
+    <i><a href="https://pdfs.semanticscholar.org/22d3/1823a2d8972763c3b0b9e82d281c617d2ce3.pdf">
+        Building the PolarGrid Portal Using Web 2.0 and OpenSocial
+    </a></i>,
+    <i><a href="http://s3.amazonaws.com/academia.edu.documents/42917751/vonLaszewski-08-javascript.pdf?AWSAccessKeyId=AKIAIWOWYYGZ2Y53UL3A&Expires=1485161913&Signature=5oTMP%2FTe9U9ojQE%2FJSR5%2BvV6pzI%3D&response-content-disposition=inline%3B%20filename%3DCyberaide_JavaScript_A_JavaScript_commod.pdf">
+        Cyberaide JavaScript: A JavaScript Commodity Grid Kit
+    </a></i>,
+    <i><a href="http://ieeexplore.ieee.org/document/6123553/">
+        Investigating the Use of Gadgets, Widgets, and OpenSocial to Build Science Gateways
+    </a></i>,
+    <i><a href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.158.350&rep=rep1&type=pdf">
+        The QuakeSim Portal and Services: New Approaches to Science Gateway Development Techniques 
+    </a></i>,
+    <i><a href="http://s3.amazonaws.com/academia.edu.documents/30808501/rave-gce11.pdf?AWSAccessKeyId=AKIAIWOWYYGZ2Y53UL3A&Expires=1485161865&Signature=mwWR%2B1i11nsdzBiZsooFHtWCKoQ%3D&response-content-disposition=inline%3B%20filename%3DOpen_community_development_for_science_g.pdf">
+        Open Community Development for Science Gateways with Apache Rave
+    </a></i>, and
+    <i><a href="https://www.researchgate.net/profile/Xiaoming_Gao2/publication/220105686_Using_Web_20_for_scientific_applications_and_scientific_communities/links/02bfe51084a8279032000000.pdf">
+        Using Web 2.0 for Scientific Applications and Scientific Communities
+    </a></i>.
+    </li>
+  </ul>
+  </div>
+
+    <div>
+    <a name="patent_sec"></a>
+    <h2>Patents</h2>
+    <ul>
+      <li>
+      Shard management service:
+      <a href="https://www.google.com/patents/US20160142475">Google Patents</a>,
+      <a
+        href="http://appft1.uspto.gov/netacgi/nph-Parser?Sect1=PTO1&Sect2=HITOFF&d=PG01&p=1&u=/netahtml/PTO/srchnum.html&r=1&f=G&l=50&s1=20160142475.PGNR.">USPTO</a>
+      </li>
+      <li>Cross-region failover of application services</li>
+    </ul>
+  </div>
+
+  <div>
+    <h3>Patents that reference my work</h3>
+    <table>
+      <tr><th>Patent Num.</th><th>Assignee</th><th>URL</th></tr>
+      <tr><td>US8924978</td><td>IBM</td><td><a href="https://www.google.com/patents/US8924978">https://www.google.com/patents/US8924978</a></td></tr>
+      <tr><td>US9020802</td><td>Emc</td><td><a href="https://www.google.com/patents/US9020802">https://www.google.com/patents/US9020802</a></td></tr>
+      <tr><td>US9158843</td><td>Emc</td><td><a href="https://www.google.com/patents/US9158843">https://www.google.com/patents/US9158843</a></td></tr>
+      <tr><td>US8645916</td><td>Microsoft</td><td><a href="https://www.google.com/patents/US8645916">https://www.google.com/patents/US8645916</a></td></tr>
+      <tr><td>US9176720</td><td>Google</td><td> <a href="https://www.google.com/patents/US9176720">https://www.google.com/patents/US9176720</a></td></tr>
+      <tr><td>US9148429</td><td>Google</td><td> <a href="https://www.google.com/patents/US9148429">https://www.google.com/patents/US9148429</a></td></tr>
+      <tr><td>CN103885835</td><td>Thomson Licensing</td><td><a href="https://www.google.com/patents/CN103885835A">https://www.google.com/patents/CN103885835A</a></td></tr>
+      <tr><td>US8924977</td><td>IBM</td><td><a href="https://www.google.com/patents/US8924977">https://www.google.com/patents/US8924977</a></td></tr>
+      <tr><td>US9201690</td><td>IBM</td><td><a href="https://www.google.com/patents/US9201690">https://www.google.com/patents/US9201690</a></td></tr>
+      <tr><td>US8959138</td><td>IBM</td><td><a href="https://www.google.com/patents/US8959138">https://www.google.com/patents/US8959138</a></td></tr>
+      <tr><td>US9053067</td><td>IBM</td><td><a href="https://www.google.com/patents/US9053067">https://www.google.com/patents/US9053067</a></td></tr>
+      <tr><td>US8539514</td><td>Verizon Patent And Licensing Inc.</td><td><a href="https://www.google.com/patents/US8539514">https://www.google.com/patents/US8539514</a></td></tr>
+    </table>
+  </div>
+
+    <a name="publication_sec"></a>
+    <div>
+    <a name="thesis_sec"></a>
+    <h2>Dissertation</h2>
+    <ul>
+      <li>
+      Zhenhua Guo,
+      <a href="files/guo-thesis_V5.pdf">High performance integration of data parallel file systems and
+        computing: Optimizing MapReduce</a>, Ph.D. Thesis, Indiana University, US 2012. Supervised by Professor
+        Geoffrey Fox.
+      </li>
+    </ul>
+  </div>
+
+    <h2>International Conference and Journal Papers</h2>
+    <ol>
+    <li>
+        Sangmin Lee, <b>Zhenhua Guo</b>, et al <br>
+        <i>Shard Manager: A Generic Shard Management Framework for Geo-distributed Applications</i><br>
+        <a href="https://sosp2021.mpi-sws.org/program.html">SOSP'21</a>
+      </li>
+      <li>
+        <b>Zhenhua Guo</b>, Geoffrey Fox, Mo Zhou, Yang Ruan <br>
+        <i>Improving Resource Utilization in MapReduce</i>
+        (<a href="http://ieeexplore.ieee.org/document/6337803/">IEEE</a>, <a href="http://dl.acm.org/citation.cfm?id=2409164">ACM</a>)
+        <br>
+        IEEE International Conference on Cluster Computing 2012 (CLUSTER'12).
+      </li>
+      <li>
+        <b>Zhenhua Guo</b>, Geoffrey  Fox and Mo Zhou<br>
+        <i>Investigation of Data Locality and Fairness in MapReduce</i>
+        (<a href="http://dl.acm.org/citation.cfm?id=2287022">ACM</a>)
+        <br>
+        The Third International Workshop on MapReduce and its Applications (MAPREDUCE'12)
+      </li>
+      <li>
+      Yang Ruan, <b>Zhenhua Guo</b>, Yuduo Zhou, Judy Qiu, Geoffrey Fox<br>
+      <i>HyMR: a Hybrid MapReduce Workflow System</i>
+      (<a href="http://dl.acm.org/citation.cfm?id=2483962">ACM</a>)
+      <br>
+      The 3rd International Emerging Computational Methods for the Life Sciences Workshop
+      (ECMLS'12)
+      </li>
+      <li>
+      <b>Zhenhua Guo</b>, Geoffrey Fox<br>
+      <i>Improving MapReduce Performance in Heterogeneous Network Environments and Resource Utilization</i>
+      (<a href="http://dl.acm.org/citation.cfm?id=2310149">ACM</a>)
+      <br>
+      The 12th IEEE/ACM International Symposium on Cluster, Cloud and Grid Computing (CCGrid'12).
+      </li>
+      <li>
+      <b>Zhenhua Guo</b>, Geoffrey Fox, Mo Zhou <br>
+      <i>Investigation of Data Locality in MapReduce</i>
+      (<a href="http://ieeexplore.ieee.org/document/6217449/">IEEE</a>, <a
+        href="http://dl.acm.org/citation.cfm?id=2310222">ACM</a>)
+      <br>
+      The 12th IEEE/ACM International Symposium on Cluster, Cloud and Grid Computing (CCGrid'12).
+      </li>
+      <li>
+      Yuan Luo, Beth Plale, <b>Zhenhua Guo</b>, Wilfred W. Li, Judy Qiu,
+      Yiming Sun. <br>
+      <i>Hierarchical MapReduce: Towards Simplified Cross-Domain Data Processing</i>
+      (<a href="http://onlinelibrary.wiley.com/doi/10.1002/cpe.2929/abstract">CCPE</a>)
+      <br>
+      Concurrency and Computation: Practice and Experience 2011
+      </li>
+      <li>
+      <b>Zhenhua Guo</b>, Marlon Pierce, Geoffrey Fox, Mo Zhou. <br>
+      <i>Automatic Task Re-organization in MapReduce</i>
+      (<a href="http://ieeexplore.ieee.org/document/6061152/">IEEE</a>)
+      <br>
+      IEEE International Conference on Cluster Computing (CLUSTER'11) (<a
+        href="http://grids.ucs.indiana.edu/ptliupages/publications/MapReduceTaskReorganization_final.pdf">PDF</a>)
+      </li>
+      <li>
+      Yuan Luo, <b>Zhenhua Guo</b>, Yiming Sun, Beth Plale, Judy Qiu, and Wilfred Li, <br> 
+      <i>A Hierarchical Framework for Cross-Domain MapReduce Execution</i>
+      (<a href="http://dl.acm.org/citation.cfm?id=1996026">ACM</a>)
+      <br>
+      The 2nd International Emerging Computational Methods for the Life Sciences Workshop (ECMLS'11)
+      (<a href="http://grids.ucs.indiana.edu/ptliupages/publications/ecmls2011_submission_6.pdf">PDF</a>)
+      </li>
+      <li>
+      Marlon Pierce, Suresh Marru, Carol Song, Sudhakar Pamidighantam, Shaowen Wang, Borries Demeler, Emre
+      Brookes, <b>Zhenhua Guo</b>, Yan Liu, David Braun, Raminder Singh, Bruce Dubbs, Ye Fan and Lan Zhao<br>
+      <i>Open Gateway Computing Environments: Tools for Science Gateway Development</i>
+      <br>
+      TeraGrid'11 
+      (<a href="https://www.xsede.org/wwwteragrid/archive/web/tg11/poster-/-viz-gallery.html">Poster</a>)
+      </li>
+      <li>
+      Marlon Pierce, Raminderjeet Singh, <b>Zhenhua Guo</b>, Suresh Marru, Pairoj
+      Rattadilok, and Ankur Goyal, <br>
+      <i>Open community development for science gateways with apache rave</i>
+      (<a href="http://dl.acm.org/citation.cfm?id=2110491">ACM</a>)
+      <br>
+      In Proceedings of the 2011 ACM workshop on Gateway computing environments (GCE '11). ACM, New York, NY, USA, 29-36</li>
+      <li>
+      <b>Zhenhua Guo</b>, Raminderjeet Singh, Marlon Pierce, Yan Liu.<br>
+      <i>Investigating the Use of Gadgets, Widgets, and OpenSocial to Build Science Gateways</i>
+      (<a href="http://dl.acm.org/citation.cfm?id=2116259.2116563">ACM</a>,
+      <a href="http://ieeexplore.ieee.org/document/6123553/">IEEE</a>)
+      <br>
+      The 7th IEEE International Conference on e-Science (eScience'11)
+      </li>
+      <li>
+      <b>Zhenhua Guo</b> and Marlon Pierce<br>
+      <i>Lightweight OGCE Gadget Portal for Science Gateways</i><br>
+      TeraGrid'10 Student research poster
+      </li>
+      <li>
+      <b>Zhenhua Guo</b>, R. Singh, and Marlon Pierce. <br>
+      <i>Building the PolarGrid Portal Using Web 2.0 and OpenSocial</i>
+      (<a href="http://dl.acm.org/citation.cfm?id=1658267">ACM</a>)
+      <br>
+      The 5th Gateway Computing Environments workshop (GCE'09).
+      (<a href="http://grids.ucs.indiana.edu/ptliupages/publications/GCE09_PolarGridPortal_Guo_Singh_Pierce_PostAccept_Final.pdf">PDF</a>)
+      </li>
+      <li>
+      Marlon Pierce, Xiaoming Gao, Sangmi Pallickara, <b>Zhenhua Guo</b>,
+      Geoffrey Fox. <br>
+      <i>QuakeSim Portal and Services: new approaches to science gateway development techniques</i>
+      (<a href="http://dl.acm.org/citation.cfm?id=1854077">ACM</a>,
+      <a href="http://onlinelibrary.wiley.com/doi/10.1002/cpe.1528/abstract">CCPE</a>)
+      <br>
+      Concurrency and
+      Computation: Practice and Experience Special Issue on Computation and
+      Informatics in Earthquake Science: The ACES Perspective 6th ACES
+      International workshop Cairns, Australia 11 - 16 May 2008 (<a
+        href="http://grids.ucs.indiana.edu/ptliupages/publications/QuakeSimAces2008-FinalFinal.pdf">PDF</a>)
+      </li>
+      <li>
+      Gregor von Laszewski, Fugang Wang, Andrew Younge, Xi He, <b>Zhenhua
+        Guo</b>, Marlon Pierce, <br>
+      <i>Cyberaide JavaScript: A JavaScript Commodity Grid Kit</i>
+      (<a href="http://ieeexplore.ieee.org/document/4738448/">IEEE</a>)
+      <br>The 4th Gateway Computing Environments workshop (GCE'08)
+      </li>
+      <li>
+      Marlon Pierce, Geoffrey Fox, Jong Choi, <b>Zhenhua Guo</b>, Xiaoming
+      Gao, and Yu Ma, <br>
+      <i>Using Web 2.0 for Scientific Applications and Scientific Communities</i>
+      (<a href="http://onlinelibrary.wiley.com/doi/10.1002/cpe.1365/abstract">CCPE</a>)
+      <br>
+      Concurrency and Computation: Practice and Experience Special Issue for
+      3rd International Conference on Semantics, Knowledge and Grid SKG2007
+      Xian China, October 28-30 2007
+      (<a href="http://grids.ucs.indiana.edu/ptliupages/publications/Web20SKG2007Concurrency_FinalFinal.pdf">PDF</a>)
+      </li> 
+    </ol>
+
+    <a name="review_sec"></a>
+    <h2>Publication Review</h2>
+    <ul>
+      <li>
+        <i>Parallel Simulation of Complex Evacuation Scenarios with Adaptive Agent Models</i><br>
+        IEEE Transactions on Parallel and Distributed Systems (TPDS). Manuscript ID: TPDS-2013-01-0081
+      </li><li>
+        <i>PIOD: A Parallel I/O Dispatch Model Based Lustre File System for Virtual Machine Storage</i><br>
+        CloudCom12
+      </li><li>
+        <i>Big Data: Principles and best practices of scalable realtime data systems</i><br>
+        Nathan Marz and James Warren<br>
+        The website for the book: <a href="https://www.manning.com/books/big-data">https://www.manning.com/books/big-data</a>
+      </li><li>
+        <i>Distributed and Cloud Computing: From Parallel Processing to the Internet of Things</i><br>
+        I came up with standard answers to the questions.
+      </li><li>
+        <i>Hadoop in Practice</i><br>
+        Alex Holmes<br>
+        <a href="https://www.manning.com/books/hadoop-in-practice">https://www.manning.com/books/hadoop-in-practice</a>
+      </li><li>
+        <i>A General Metric and Parallel Framework for Adaptive Image Fusion</i><br>
+        Concurrency and Computation: Practice and Experience. Manuscript ID: cpe-12-0348 
+      </li><li>
+      <i>Answering the demands of digital genomics</i><br>
+      Concurrency and Computation: Practice and Experience. Manuscript ID: CPE-11-0256
+      </li><li>
+        <i>MapReduce Delay Scheduling with Deadline Constraint</i><br>
+        Concurrency and Computation: Practice and Experience. Manuscript ID: cpe-12-0288
+      </li><li>
+        <i>Design and Implementation of Task Scheduling Strategies for Massive Remote Sensing Data Processing Across Multiple Datacenters</i><br>
+        Software: Practice and Experience. Manuscript: ID: SPE-13-0048
+      </li><li>
+        <i>A Survey of MapReduce Ecosystems</i><br>
+        ClusterComputing Manuscript ID: CLUS-D-12-00455
+      </li><li>
+        <i>Improving the Path Stability and Power Efficiency with Mobility Prediction in Mobile Ad hoc Network</i><br>
+        ClusterComputing Manuscript ID: CLUS-D-12-00481
+      </li><li>
+        <i>Diversifying Search Results through Pattern-based Subtopic Modeling</i><br>
+        International Journal on Semantic Web and Information Systems (IJSWIS)
+      </li><li>
+        <i>Heterogeneous Resource Federation with a Centralized Security Model for Information Extraction</i><br>
+        Journal of Internet Services and Applications (JISA). Manuscript ID: JISA-D-12-00169
+      </li><li>
+        <i>Chimera: Efficient Multiresolution Data Representation through Chimeric Organization</i><br>
+          Journal of Internet Services and Applications (JISA). Manuscript ID: JISA-D-12-00166
+      </li><li>
+        <i>Flux: Quality-Driven Dataflow Model for Data Intensive Computing</i><br>
+        Journal of Internet Services and Applications (JISA).  Manuscript ID: JISA-D-12-00177
+      </li><li>
+        <i>Large-scale volunteer computing over the Internet</i><br>
+        Journal of Internet Services and Applications (JISA). Manuscript ID: JISA-D-12-00180
+      </li><li>
+        <i>Providing and Integrating the Building Blocks for Data-Intensive SOEDA</i><br>
+        Journal of Internet Services and Applications (JISA). Manuscript ID: JISA-D-12-00179
+      </li><li>
+        <i>Natural Disaster Monitoring with Wireless Sensor Networks: A Case Study of Data-intensive Applications upon Low-cost Scalable Systems</i><br>
+        Mobile Networks and Applications (MONE), Security-aware &amp; Data Intensive Low-cost Mobile Networks and Applications. Manuscript ID:  MONE-1142
+      </li><li>
+        <i>Parallelizing Modified Cuckoo Search on MapReduce Architecture</i> (subreview)<br>
+        CloudCom12
+      </li><li>
+        <i>Deadline Scheduling for MapReduce Environment</i> (subreview)<br>
+      </li><li>
+      <i>ALPA: Adaptive Load Partitioning and Allocation for Data-Intensive Weather Applications</i> (subreview)<br>
+        CCGrid12
+      </li><li>
+        <i>Predictive Scheduling and Prefetching for Hadoop clusters</i> (subreview)<br>
+      </li><li>
+        <i>ThemisMR: An I/O-Efficient MapReduce</i> (subreview)<br>
+        ACM SOCC12
+      </li><li>
+        <i>Controlled Ratio: Scheduling multiresource jobs efficiently</i> (subreview)<br>
+        ACM SOCC12
+      </li>
+    </ul>
+
+    <h2>Technical Reports</h2>
+    <ul>
+      <li>
+      <b>Zhenhua Guo</b>,  Authentication and Authorization in Web Systems
+      (<a
+        href="http://grids.ucs.indiana.edu/ptliupages/presentations/oral_draft.ppt">PPT</a>)
+      </li>
+      <li>
+      <b>Zhenhua Guo</b>,  Overview of Modern Web Architectures, Standards, Security,
+      and Future Directions
+      (<a href="http://grids.ucs.indiana.edu/ptliupages/presentations/Zhenhua_Guo_Oral.ppt">PPT</a>)
+      </li>
+    </ul>
+
+    <a name="talk_sec"></a>
+    <h2>Talks (incomplete)</h2>
+    <ul>
+      <li><b>Zhenhua Guo</b>, Task Scheduling in MapReduce. Beihang University,
+      China
+      </li>
+      <li><b>Zhenhua Guo</b> and Raminder Singh, Building Polargrid Portal using
+      Gadgets and OpenSocial
+      (<a href="http://grids.ucs.indiana.edu/ptliupages/presentations/GuoPolarGrid.pdf">PDF</a>)
+      </li>
+      <li>
+      Marlon Pierce, Surresh Marru, <b>Zhenhua Guo</b>, Fugang Wang, Rion Dooley,
+      Wenjun Wu, and Gregor von Laszewksi, "Building Science Gateways and
+      Managing Workflows with the Open Grid Computing Environment Toolkit", SC
+      09
+      (<a href="http://grids.ucs.indiana.edu/ptliupages/presentations/OGCE-SC09.pptx">PPT</a>)
+      </li>
+      <li>
+      Marlon Pierce and <b>Zhenhua Guo</b>,  OAuth Security for Gateways,  TeraGrid
+      09, Arlington, VA
+      (<a href="http://grids.ucs.indiana.edu/ptliupages/presentations/OAuth-1.pptx">PPT</a>)
+      </li>
+    </ul>
+
+    <div>
+      <h2>Selected Services and Activities</h2>
+      <p>
+      <ul>
+        <li>Journal reviewer: IEEE Transactions on Parallel and Distributed Systems,  
+          Concurrency and Computation: Practice and Experience, 
+          Software: Practice and Experience,
+          ClusterComputing,
+          International Journal on Semantic Web and Information Systems,
+          Mobile Networks and Applications,
+          Journal of Internet Services and Applications
+        </li>
+        <li>Conference paper reviewer and subreviewer: CloudCom, SoCC, CCGrid
+        </li>
+        <li>Book reviewer: Manning Publications.
+        </li>
+        <li>
+      I was a member of <a href="https://portal.futuregrid.org/manual/help-and-support">FutureGrid Experts
+        Team</a> 
+      </li><li>
+      I am an Apache committer in <a href="http://incubator.apache.org/rave/">RAVE</a> project,
+      which tries to build a generic web 2.0 friendly portal framework using OpenSocial gadgets and W3C widgets.
+      Our main responsibility is to add science gateway specific features (e.g. integrate with existing grid
+      computing systems and High Performance Computing clusters). 
+      </li>
+      <li>
+      I contributed significantly to open source project <a href="http://incubator.apache.org/rave/">OGCE
+        (Open Gateway Computing Environments)</a>, which has been used by researchers from <a
+        href="http://www.collab-ogce.org/ogce/index.php/Projects_Using_OGCE">different fields</a>.
+      </li>
+      <li>
+      I am a committer to open source project <a
+        href="https://sourceforge.net/projects/cyberaide/">Cyberaide</a>.
+      </li>
+    </ul>
+    </div>
+</main>
 </body>
 </html>
